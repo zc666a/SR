@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>符宁 生日快乐 🎂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            background: radial-gradient(circle at 50% 12%, #4a3272 0%, #241640 55%, #100a1e 100%);
+            font-family: -apple-system, "PingFang SC", "Microsoft Yahei", sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(28px);
+            opacity: .35;
+            animation: bokehFloat 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes bokehFloat {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(20px,-26px) scale(1.15); }
+        }
+
+        .float-item {
+            position: fixed;
+            top: -40px;
+            opacity: 0;
+            animation: floatDown linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatDown {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+            12%  { opacity: .9; }
+            100% { transform: translateY(105vh) rotate(320deg); opacity: 0; }
+        }
+
+        .stage { position: relative; z-index: 2; text-align: center; padding: 16px; }
+
+        .title {
+            font-size: 22px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffd6e8, #ffe9a8, #d9c7ff, #ffd6e8);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 5s linear infinite;
+            margin-bottom: 6px;
+        }
+        @keyframes shine {
+            0%   { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        .cake {
+            position: relative;
+            width: 270px;
+            height: 250px;
+            margin: 6px auto 0;
+            animation: cakeFloat 4.5s ease-in-out infinite;
+        }
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-9px); }
+        }
+
+        .plate {
+            position: absolute;
+            left: 50%;
+            bottom: 4px;
+            transform: translateX(-50%);
+            width: 272px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #f6f2ff, #c9bfe6);
+            box-shadow: 0 16px 32px rgba(255,150,200,.28), inset 0 2px 4px #fff;
+        }
+
+        .tier {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 14px;
+            box-shadow: inset -10px 0 18px rgba(0,0,0,.07), 0 8px 18px rgba(0,0,0,.18);
+        }
+        .tier::before {
+            content: "";
+            position: absolute;
+            top: -7px; left: 1px; right: 1px;
+            height: 17px;
+            background: #fffaf6;
+            border-radius: 12px 12px 4px 4px;
+            box-shadow: 0 2px 3px rgba(0,0,0,.05);
+        }
+        .tier::after {
+            content: "";
+            position: absolute;
+            top: 8px; left: 1px; right: 1px;
+            height: 11px;
+            background-image: radial-gradient(circle at 6px 0, #fffaf6 5.6px, transparent 6px);
+            background-size: 12px 11px;
+            background-repeat: repeat-x;
+        }
+
+        .tier-top {
+            width: 152px;
+            height: 62px;
+            bottom: 104px;
+            background: linear-gradient(180deg, #ffd5e3 0%, #ff9dbc 70%, #f8809f 100%);
+        }
+        .tier-bottom {
+            width: 214px;
+            height: 84px;
+            bottom: 22px;
+            background: linear-gradient(180deg, #ffc3d6 0%, #f8809f 68%, #e2638a 100%);
+        }
+
+        .sprinkle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: .95;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 166px;
+            width: 11px;
+            height: 36px;
+            border-radius: 5px;
+            background: repeating-linear-gradient(50deg, #ff96b4 0 5px, #fff7fa 5px 10px);
+            box-shadow: 0 3px 6px rgba(0,0,0,.22), inset -2px 0 3px rgba(0,0,0,.08);
+        }
+        .candle:nth-child(1) { left: calc(50% - 46px); }
+        .candle:nth-child(2) { left: calc(50% - 5.5px); }
+        .candle:nth-child(3) { left: calc(50% + 35px); }
+
+        .candle i {
+            position: absolute;
+            left: 50%;
+            top: -5px;
+            width: 2px;
+            height: 6px;
+            background: #4a3b3b;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .flame {
+            position: absolute;
+            left: 50%;
+            top: -25px;
+            width: 15px;
+            height: 22px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse at 50% 78%, #fffbe0 0%, #ffe066 32%, #ff9f1c 66%, #ff5100 100%);
+            border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+            box-shadow: 0 0 26px 9px rgba(255,170,60,.42), 0 0 60px 24px rgba(255,120,60,.20);
+            animation: flicker .32s ease-in-out infinite alternate;
+            transition: opacity .45s, transform .45s;
+        }
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+            to   { transform: translateX(-50%) scale(1.13, .9) rotate(3deg); }
+        }
+        .cake.out .flame { opacity: 0; transform: translateX(-50%) scale(.2); animation: none; }
+
+        .msg {
+            margin-top: 18px;
+            min-height: 72px;
+            font-size: 16px;
+            line-height: 1.75;
+            color: #ffe6f0;
+            letter-spacing: 1px;
+            text-shadow: 0 0 14px rgba(255,150,190,.55);
+            padding: 0 12px;
+        }
+        .cursor {
+            display: inline-block;
+            width: 1px;
+            height: 1em;
+            background: #ffd6e8;
+            vertical-align: -2px;
+            animation: blink .8s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .btn {
+            margin-top: 14px;
+            padding: 11px 28px;
+            border: none;
+            border-radius: 999px;
+            font-size: 15px;
+            color: #7b2d4b;
+            background: linear-gradient(135deg, #ffd9e6, #ffe8b8);
+            box-shadow: 0 8px 20px rgba(255,140,180,.38);
+            cursor: pointer;
+            transition: transform .18s;
+        }
+        .btn:active { transform: scale(.94); }
+    </style>
+</head>
+<body>
+
+<div class="stage">
+    <div class="title">Happy Birthday</div>
+
+    <div class="cake" id="cake">
+        <div class="candle"><i></i><span class="flame"></span></div>
+        <div class="candle"><i></i><span class="flame"></span></div>
+        <div class="candle"><i></i><span class="flame"></span></div>
+
+        <div class="tier tier-top" id="tierTop"></div>
+        <div class="tier tier-bottom" id="tierBottom"></div>
+        <div class="plate"></div>
+    </div>
+
+    <p class="msg" id="msg"></p>
+    <button class="btn" id="btn">吹蜡烛 🎉</button>
+</div>
+
+<script>
+    /* ============================================
+       祝福语写这里，一行一句，点按钮依次切换
+       ============================================ */
+    var BLESS_LIST = [
+        "祝你在新的一岁里，平平安安，健健康康，事事顺利。",
+      "姓符的人一定要幸福下去啊！",
+        "好好吃饭，好好睡觉，照顾好自己",
+        "对自己宽容一些，好好对待自己",
+        "生日快乐呀！我最好的朋友"
+    ];
+
+    var msgEl = document.getElementById("msg");
+    var cake  = document.getElementById("cake");
+    var btn   = document.getElementById("btn");
+    var typingTimer = null;
+    var index = 0;
+    var blown = false;
+
+    /* 逐字显示 */
+    function typeText(text) {
+        clearInterval(typingTimer);
+        msgEl.innerHTML = "";
+        var i = 0;
+        var cursor = document.createElement("span");
+        cursor.className = "cursor";
+        msgEl.appendChild(cursor);
+
+        typingTimer = setInterval(function () {
+            if (i >= text.length) {
+                clearInterval(typingTimer);
+                return;
+            }
+            var ch = document.createElement("span");
+            ch.textContent = text[i];
+            msgEl.insertBefore(ch, cursor);
+            i++;
+        }, 95);
+    }
+
+    /* 背景光斑 */
+    var bokehColors = ["#ffb3d0", "#c9a7ff", "#ffd89b", "#9be7ff", "#ffc2d6"];
+    for (var b = 0; b < 7; b++) {
+        var bokeh = document.createElement("div");
+        bokeh.className = "bokeh";
+        var size = 90 + Math.random() * 170;
+        bokeh.style.width  = size + "px";
+        bokeh.style.height = size + "px";
+        bokeh.style.left   = Math.random() * 100 + "vw";
+        bokeh.style.top    = Math.random() * 100 + "vh";
+        bokeh.style.background = bokehColors[b % bokehColors.length];
+        bokeh.style.animationDelay = (-Math.random() * 10) + "s";
+        document.body.appendChild(bokeh);
+    }
+
+    /* 飘落爱心 */
+    var ICONS = ["💛", "💗", "💖", "✨", "🎈", "🌸", "⭐"];
+    function spawnFloat() {
+        var el = document.createElement("div");
+        el.className = "float-item";
+        el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (13 + Math.random() * 16) + "px";
+        var dur = 7 + Math.random() * 6;
+        el.style.animationDuration = dur + "s";
+        document.body.appendChild(el);
+        setTimeout(function () { el.remove(); }, dur * 1000 + 200);
+    }
+    setInterval(spawnFloat, 500);
+
+    /* 蛋糕糖粒 */
+    var sprinkleColors = ["#fff6a8", "#a8e6ff", "#ffb0d0", "#b9f5c6", "#ffffff", "#ffd28a"];
+    function addSprinkles(container, count) {
+        for (var s = 0; s < count; s++) {
+            var dot = document.createElement("span");
+            dot.className = "sprinkle";
+            dot.style.left = (8 + Math.random() * 84) + "%";
+            dot.style.top  = (22 + Math.random() * 62) + "%";
+            dot.style.background = sprinkleColors[Math.floor(Math.random() * sprinkleColors.length)];
+            dot.style.width = dot.style.height = (3 + Math.random() * 3) + "px";
+            container.appendChild(dot);
+        }
+    }
+    addSprinkles(document.getElementById("tierTop"), 14);
+    addSprinkles(document.getElementById("tierBottom"), 22);
+
+    /* ===== 点按钮：换一句祝福 ===== */
+    btn.addEventListener("click", function () {
+        // 第一次点先吹灭蜡烛
+        if (!blown) {
+            blown = true;
+            cake.classList.add("out");
+            btn.textContent = "换一句祝福 ✨";
+            for (var i = 0; i < 26; i++) {
+                setTimeout(spawnFloat, i * 55);
+            }
+        }
+
+        // 切换下一句祝福语
+        typeText(BLESS_LIST[index % BLESS_LIST.length]);
+        index++;
+    });
+
+    /* 打开页面先显示第一句 */
+    typeText(BLESS_LIST[0]);
+    index = 1;
+</script>
+</body>
+</html>
